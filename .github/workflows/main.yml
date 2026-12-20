@@ -23,6 +23,9 @@ jobs:
       - name: Unpack project
         run: unzip -q ChubExplorer-cloud-build.zip -d source
 
+      - name: Remove Termux-only AAPT2 path
+        run: sed -i '/^android\.aapt2FromMavenOverride=/d' source/ChubExplorer/gradle.properties
+
       - name: Build APK
         run: gradle --no-daemon --max-workers=1 -p source/ChubExplorer assembleDebug
 
